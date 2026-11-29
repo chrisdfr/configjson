@@ -20,7 +20,7 @@ class ConfigJSON
     /**
      * Tableau des paramètres
      */
-    public private(set) array $setting = [];
+    public protected(set) array $setting = [];
 
     /**
      * Constructeur
@@ -28,10 +28,6 @@ class ConfigJSON
      * 
      * @param string $filename
      * Le chemin vers le fichier json à lire
-     * @throws InvalidJsonException
-     * Lance une exception InvalidJsonException si le décodage de la chaine json échoue
-     * @return void
-     * Ne retourne aucune valeur
      */
     public function __construct(string $filename)
     {
