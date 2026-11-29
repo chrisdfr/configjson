@@ -20,9 +20,10 @@ class ConfigJSON
     /**
      * Tableau des paramètres
      */
-    public private(set) static array $setting = [];
+    public private(set) array $setting = [];
 
     /**
+     * Constructeur
      * Lit un fichier JSON et initialise le tableau des paramètres
      * 
      * @param string $filename
@@ -32,7 +33,7 @@ class ConfigJSON
      * @return void
      * Ne retourne aucune valeur
      */
-    public static function load(string $filename): void
+    public function __construct(string $filename)
     {
         if(!is_readable($filename)) {
             throw new InvalidePathException("Aucun fichier ou répertoire de ce nom: $filename");
@@ -42,10 +43,10 @@ class ConfigJSON
         $content = $file->fread($file->getSize());
         
         if(is_null($jsonArray = json_decode($content, true))) {
-            throw new InvalidJsonException("Erreur de decodage JSON: " . self::jsonErrorMsg());
+            throw new InvalidJsonException("Erreur de decodage JSON: " . $this->jsonErrorMsg());
         }
 
-        self::$setting = $jsonArray;
+        $this->setting = $jsonArray;
     }
 
     /**
@@ -54,7 +55,7 @@ class ConfigJSON
      * @return string
      * Retourne une chaine de caractère
      */
-    private static function jsonErrorMsg(): string
+    protected function jsonErrorMsg(): string
     {
         switch(json_last_error()) {
             case JSON_ERROR_DEPTH:
